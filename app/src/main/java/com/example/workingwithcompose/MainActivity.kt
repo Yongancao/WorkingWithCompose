@@ -4,14 +4,27 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 import com.example.workingwithcompose.ui.theme.WorkingWithComposeTheme
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +33,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             WorkingWithComposeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+                    Counter(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -31,17 +44,37 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun Counter(name: String, modifier: Modifier = Modifier) {
+
+    var counterVal : Int by rememberSaveable { mutableStateOf(0) }
+
+    Column(modifier = modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally){
+        Button(onClick = {
+            counterVal++
+        }) { Image(
+            painter = painterResource(id = android.R.drawable.arrow_up_float),
+            contentDescription = "Up arrow"
+        ) }
+
+        Text(
+            text = counterVal.toString(),
+            fontSize = 72.sp,
+            modifier = modifier
+        )
+
+        Button(onClick = {
+            counterVal--
+        }){ Image(
+            painter = painterResource(id = android.R.drawable.arrow_down_float),
+            contentDescription = "Down arrow"
+        )}
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun Preview() {
     WorkingWithComposeTheme {
-        Greeting("Android")
+        Counter("Android")
     }
 }
